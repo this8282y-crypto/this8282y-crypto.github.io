@@ -1,0 +1,1975 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0b11">
+<meta name="description" content="상담 없이 바로 보는 불교 스타일 사주·궁합·2027 신년운세·오늘의 운세·타로! 무료 맛보기 3줄 확인 후 일러스트 풀버전 PDF를 이메일로 받아보세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="사주·궁합·2027 신년운세·타로 | 무료 맛보기 &amp; 일러스트 PDF">
+<meta property="og:description" content="상담 없이 바로 맛보기 3줄 확인! 불교 스타일 일러스트 풀버전 PDF를 이메일로 발송해 드립니다.">
+<meta property="og:image" content="assets/hero_lotus.png">
+<title>사주·궁합·2027 신년운세·타로 | 무료 맛보기 &amp; 일러스트 PDF</title>
+<style>
+/*
+  불교 스타일(사찰 미술) 테마
+  - 깊은 먹빛 밤 배경(#0c0b11 ~ #1a1826), 금빛(#d8b26a / #f0d28c), 한지 크림(#f4ecd9)
+  - 연꽃·연등·사찰 처마·단청 문양 일러스트 3종(assets 폴더)을 상단 배너·탭 상단·타로 카드 뒷면·PDF 목차 썸네일·주문 확인에 사용
+*/
+:root {
+  color-scheme: dark;
+  --bg: #0c0b11;
+  --bg-2: #14121e;
+  --bg-3: #1a1826;
+  --bg-deep: #0e0d15;
+  --gold: #d8b26a;
+  --gold-bright: #f0d28c;
+  --gold-dim: rgba(216, 178, 106, .34);
+  --gold-faint: rgba(216, 178, 106, .16);
+  --paper: #f4ecd9;
+  --text: #f2ead9;
+  --text-quiet: #c2b8a2;
+  --err: #ffb4a2;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background:
+    radial-gradient(120% 46% at 50% 0%, #2b2333 0%, #171522 40%, var(--bg) 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+body.modal-open { overflow: hidden; }
+button { font-family: inherit; }
+img { max-width: 100%; }
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+}
+
+/* ---------- 히어로 ---------- */
+.hero { margin: 0 0 12px; }
+.hero-figure {
+  position: relative;
+  z-index: 0;
+  margin: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--gold-dim);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .45);
+  background: #0b0a10;
+}
+.hero-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 514;
+  object-fit: cover;
+}
+.hero-figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 10, 16, 0) 42%, rgba(11, 10, 16, .62) 100%);
+  pointer-events: none;
+}
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  margin: -24px 10px 0;
+  padding: 15px 14px 14px;
+  border-radius: 16px;
+  background: rgba(15, 14, 22, .9);
+  border: 1px solid var(--gold-dim);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .35);
+  text-align: center;
+}
+.kicker {
+  display: inline-block;
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gold-bright);
+  letter-spacing: .06em;
+  padding: 3px 10px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 999px;
+  background: rgba(216, 178, 106, .08);
+}
+h1 {
+  margin: 0;
+  font-family: Hahmlet, Georgia, serif;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--paper);
+}
+.lead {
+  margin: 8px auto 0;
+  max-width: 470px;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--text-quiet);
+}
+.lead strong { color: var(--gold-bright); font-weight: 700; }
+.lead-price {
+  display: block;
+  margin-top: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+/* ---------- 이용 순서 ---------- */
+.flow {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 14px 0 12px;
+  padding: 10px 8px;
+  border-radius: 14px;
+  border: 1px solid var(--gold-faint);
+  background: rgba(216, 178, 106, .05);
+}
+.flow li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--text-quiet);
+}
+.flow-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-dim);
+  color: var(--gold-bright);
+  font-family: Hahmlet, Georgia, serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ---------- 탭 ---------- */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin: 0 0 8px;
+}
+.tab {
+  appearance: none;
+  min-width: 0;
+  min-height: 50px;
+  padding: 4px 2px;
+  border-radius: 12px;
+  border: 1px solid var(--gold-dim);
+  background: rgba(255, 255, 255, .035);
+  color: var(--text-quiet);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  cursor: pointer;
+}
+.tab:active { transform: scale(.97); }
+.tab:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+.tab.active {
+  background: linear-gradient(180deg, #f0d28c, #d8b26a);
+  border-color: #d8b26a;
+  color: #1a1408;
+  font-weight: 800;
+}
+.price-strip {
+  margin: 0 0 14px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-quiet);
+}
+.price-strip strong { color: var(--gold-bright); font-weight: 700; white-space: nowrap; }
+
+/* ---------- 패널 ---------- */
+.panel {
+  display: none;
+  background: linear-gradient(180deg, var(--bg-3), #12111c);
+  border: 1px solid var(--gold-dim);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+}
+.panel.active { display: block; }
+.art-band {
+  position: relative;
+  height: 112px;
+  background: #0b0a10;
+  overflow: hidden;
+}
+.art-band img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  display: block;
+}
+.art-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 18, 30, 0) 38%, rgba(22, 20, 32, .94) 100%);
+  pointer-events: none;
+}
+.art-band--low img { object-position: 50% 70%; }
+.art-band--lower img { object-position: 50% 76%; }
+.art-band--center img { object-position: 50% 44%; }
+.panel-body { padding: 4px 14px 18px; }
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 6px;
+}
+.panel-head h2 {
+  margin: 0;
+  font-family: Hahmlet, Georgia, serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--paper);
+}
+.price-pill {
+  flex: none;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #1a1408;
+  background: linear-gradient(180deg, #f0d28c, #d8b26a);
+  padding: 5px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.price-pill--premium {
+  background: linear-gradient(180deg, #f8e4ae, #e3b96e);
+  box-shadow: 0 0 0 1px rgba(248, 228, 174, .45);
+}
+.panel-desc {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-quiet);
+}
+.panel-desc strong { color: var(--gold-bright); }
+
+/* ---------- 입력 ---------- */
+.grid2, .grid3 {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.person-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 10px;
+}
+@media (max-width: 560px) {
+  .grid2, .grid3, .person-grid { grid-template-columns: 1fr; }
+}
+.person {
+  border: 1px solid var(--gold-faint);
+  border-radius: 14px;
+  padding: 12px;
+  background: rgba(216, 178, 106, .04);
+}
+.person-title {
+  margin: 0 0 8px;
+  font-family: Hahmlet, Georgia, serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+.field { margin-bottom: 8px; }
+.field:last-child { margin-bottom: 0; }
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12.5px;
+  color: var(--text-quiet);
+}
+input, select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 1px solid var(--gold-dim);
+  background-color: var(--bg-deep);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+  color-scheme: dark;
+}
+input::placeholder { color: #827b6d; }
+input:focus, select:focus {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 1px;
+}
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23d8b26a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  padding-right: 34px;
+}
+.btn {
+  appearance: none;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #f0d28c, #d8b26a);
+  color: #1a1408;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(216, 178, 106, .18);
+}
+.btn:active { transform: scale(.985); }
+.btn:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.btn--outline {
+  background: transparent;
+  border: 1px solid var(--gold-dim);
+  color: var(--gold-bright);
+  box-shadow: none;
+}
+
+/* ---------- 결과 ---------- */
+.hint {
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-quiet);
+  text-align: center;
+}
+.result {
+  margin-top: 16px;
+  padding: 16px 14px;
+  border-radius: 16px;
+  background: rgba(8, 7, 13, .62);
+  border: 1px solid var(--gold-dim);
+}
+.result-head { margin-bottom: 10px; }
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-dim);
+  background: rgba(216, 178, 106, .1);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  color: var(--gold-bright);
+}
+.result h3 {
+  margin: 0;
+  font-family: Hahmlet, Georgia, serif;
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--paper);
+}
+.bars { margin: 12px 0 4px; display: grid; gap: 8px; }
+.bar-row {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--text-quiet);
+}
+.bar-val { text-align: right; }
+.track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .09);
+  overflow: hidden;
+}
+.fill { height: 100%; border-radius: 999px; }
+.preview-lines {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+.preview-lines li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--text);
+}
+.preview-lines .num {
+  font-family: Hahmlet, Georgia, serif;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.56;
+  color: var(--gold);
+  text-align: center;
+}
+.preview-lines p { margin: 0; }
+.preview-lines strong { color: var(--gold-bright); font-weight: 700; }
+.preview-lines li.pending { color: #8f8779; }
+.preview-lines li.pending strong { color: #a19885; }
+.score-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 2px 0 0;
+}
+.score-big {
+  font-family: Hahmlet, Georgia, serif;
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--gold-bright);
+}
+.score-cap { margin: 0; font-size: 12px; color: var(--text-quiet); }
+.luck-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--gold-faint);
+  background: rgba(216, 178, 106, .08);
+  font-size: 12.5px;
+  color: var(--text-quiet);
+}
+.luck-chip strong { font-size: 13.5px; color: var(--gold-bright); }
+
+/* ---------- 풀버전 PDF 목차 ---------- */
+.toc {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--gold-dim);
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.toc img {
+  display: block;
+  width: 78px;
+  height: 106px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--gold-dim);
+  background: #0b0a10;
+}
+.toc h4 {
+  margin: 0;
+  font-family: Hahmlet, Georgia, serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+.toc ol {
+  margin: 6px 0 0;
+  padding-left: 17px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-quiet);
+}
+.toc li { margin-bottom: 2px; }
+.toc li::marker { color: var(--gold-dim); font-weight: 700; }
+
+/* ---------- 주문 안내 ---------- */
+.order-cta {
+  margin-top: 14px;
+  padding: 14px 12px 13px;
+  border-radius: 14px;
+  border: 1px solid var(--gold-dim);
+  background: linear-gradient(180deg, rgba(216, 178, 106, .13), rgba(216, 178, 106, .04));
+}
+.price-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.price-line span {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-quiet);
+}
+.price-line strong {
+  flex: none;
+  font-family: Hahmlet, Georgia, serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--gold-bright);
+  white-space: nowrap;
+}
+.order-cta input { min-height: 46px; }
+.err {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--err);
+}
+.err:not(:empty) { margin-top: 6px; }
+.order-cta .btn { margin-top: 8px; }
+
+/* ---------- 오늘의 운세 띠 ---------- */
+.zodiac-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.z-btn {
+  appearance: none;
+  min-height: 46px;
+  border-radius: 11px;
+  border: 1px solid var(--gold-dim);
+  background: var(--bg-deep);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.z-btn.active {
+  background: linear-gradient(180deg, #f0d28c, #d8b26a);
+  border-color: #d8b26a;
+  color: #1a1408;
+  font-weight: 800;
+}
+
+/* ---------- 타로 ---------- */
+.deck {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+.tcard {
+  perspective: 900px;
+  aspect-ratio: 2 / 3;
+  cursor: pointer;
+  border-radius: 14px;
+  outline-offset: 2px;
+}
+.tcard:focus-visible { outline: 2px solid var(--gold-bright); }
+.tcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .55s ease;
+}
+.tcard.flipped .tcard-inner { transform: rotateY(180deg); }
+.tface {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 13px;
+  border: 1.5px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 6px;
+  text-align: center;
+}
+.tback { background: #0d0c14; color: var(--gold-bright); }
+.tback-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tback::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 7, 12, 0) 45%, rgba(8, 7, 12, .84) 100%);
+}
+.tback-lbl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  z-index: 1;
+  padding: 0 4px;
+  font-family: Hahmlet, Georgia, serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .9);
+}
+.tfront {
+  background: #f4ecd9;
+  color: #221a10;
+  transform: rotateY(180deg);
+  border-color: #cfa85b;
+}
+.tnum { font-size: 10px; font-weight: 800; letter-spacing: .06em; color: #7d6224; }
+.tname {
+  margin: 4px 0 3px;
+  font-family: Hahmlet, Georgia, serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.tpos { font-size: 10.5px; font-weight: 600; color: #6b5d45; }
+.tkey {
+  margin-top: 5px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #3e3427;
+  word-break: keep-all;
+}
+
+/* ---------- 가격 안내 ---------- */
+.price-card {
+  margin-top: 18px;
+  padding: 16px 14px;
+  border-radius: 18px;
+  border: 1px solid var(--gold-dim);
+  background: linear-gradient(180deg, var(--bg-3), #12111c);
+}
+.price-card h2 {
+  margin: 0 0 4px;
+  font-family: Hahmlet, Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--paper);
+}
+.price-sub {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-quiet);
+}
+.price-sub strong { color: var(--gold-bright); }
+.price-list { list-style: none; margin: 0; padding: 0; }
+.price-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--gold-faint);
+  font-size: 13.5px;
+}
+.price-list li:first-child { border-top: 0; padding-top: 4px; }
+.pl-name { color: var(--text); line-height: 1.4; }
+.pl-price {
+  flex: none;
+  font-family: Hahmlet, Georgia, serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--gold-bright);
+  white-space: nowrap;
+}
+.price-list li.is-premium .pl-price { font-size: 17px; }
+
+/* ---------- 푸터 ---------- */
+.foot { margin: 16px 2px 0; }
+.foot p {
+  margin: 0;
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: #a19988;
+}
+.foot strong { color: var(--gold); }
+
+/* ---------- 주문 확인 모달 ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(5, 4, 9, .8);
+}
+.modal {
+  width: 100%;
+  max-width: 600px;
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #14121e;
+  border: 1px solid var(--gold-dim);
+  border-bottom: 0;
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -14px 40px rgba(0, 0, 0, .6);
+  padding-bottom: env(safe-area-inset-bottom);
+  animation: sheet-up .24s ease-out;
+}
+@keyframes sheet-up {
+  from { transform: translateY(24px); opacity: .6; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@media (min-width: 640px) {
+  .modal-backdrop { align-items: center; padding: 24px; }
+  .modal { border-radius: 22px; border-bottom: 1px solid var(--gold-dim); padding-bottom: 0; }
+}
+.modal-top {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(20, 18, 30, .96);
+  border-bottom: 1px solid var(--gold-faint);
+  backdrop-filter: blur(6px);
+}
+.modal-eyebrow {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  color: var(--gold-bright);
+}
+.modal-close {
+  appearance: none;
+  min-height: 44px;
+  min-width: 60px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--gold-dim);
+  background: transparent;
+  color: var(--text-quiet);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.modal-art img {
+  display: block;
+  width: 100%;
+  height: 116px;
+  object-fit: cover;
+  background: #0b0a10;
+}
+.modal-body { padding: 14px 16px 18px; }
+.modal-body h2 {
+  margin: 0 0 6px;
+  font-family: Hahmlet, Georgia, serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--paper);
+}
+.modal-sub {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.58;
+  color: var(--text-quiet);
+}
+.modal-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-radius: 13px;
+  border: 1px solid var(--gold-dim);
+  background: linear-gradient(180deg, rgba(216, 178, 106, .16), rgba(216, 178, 106, .05));
+}
+.modal-price span { font-size: 13px; color: var(--text-quiet); }
+.modal-price strong {
+  font-family: Hahmlet, Georgia, serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--gold-bright);
+  white-space: nowrap;
+}
+.order-meta { margin: 0 0 8px; display: grid; gap: 8px; }
+.order-meta > div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  font-size: 13.5px;
+}
+.order-meta dt { font-size: 12.5px; color: var(--text-quiet); }
+.order-meta dd { margin: 0; line-height: 1.45; color: var(--text); }
+.order-meta input { min-height: 46px; font-size: 16px; }
+.toc--modal { margin-top: 12px; }
+.ship-note, .demo-note {
+  margin: 12px 0 0;
+  padding: 11px 12px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  line-height: 1.62;
+}
+.ship-note {
+  border: 1px solid var(--gold-faint);
+  background: rgba(216, 178, 106, .06);
+  color: var(--text-quiet);
+}
+.ship-note strong { display: block; margin-bottom: 2px; font-size: 12.5px; color: var(--gold-bright); }
+.demo-note {
+  border: 1px solid rgba(224, 150, 110, .45);
+  background: rgba(192, 83, 58, .13);
+  color: #f1d4c4;
+}
+.demo-note strong { display: block; margin-bottom: 2px; font-size: 12.5px; color: #ffb994; }
+.legal {
+  margin-top: 12px;
+  padding: 0 12px;
+  border: 1px solid var(--gold-faint);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, .2);
+}
+.legal summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  list-style: none;
+}
+.legal summary::-webkit-details-marker { display: none; }
+.legal summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gold);
+}
+.legal[open] summary::after { content: "\2212"; }
+.legal h4 { margin: 10px 0 4px; font-size: 12.5px; color: var(--paper); }
+.legal p { margin: 0 0 8px; font-size: 12px; line-height: 1.65; color: var(--text-quiet); }
+.legal-note { color: #a19988 !important; }
+.modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+.modal-actions .btn { margin-top: 0; }
+.done-body { padding-top: 22px; text-align: center; }
+.done-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  background: radial-gradient(circle at 50% 35%, rgba(216, 178, 106, .3), rgba(216, 178, 106, .05));
+  color: var(--gold-bright);
+  font-family: Hahmlet, Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+.done-body .order-meta { text-align: left; margin-top: 10px; }
+.done-body .btn { margin-top: 14px; }
+
+@media (max-width: 360px) {
+  h1 { font-size: 24px; }
+  .panel-body { padding-left: 12px; padding-right: 12px; }
+  .preview-lines li { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <figure class="hero-figure">
+      <img src="assets/hero_lotus.png" width="1200" height="514" alt="깊은 먹빛 연못 위에 피어난 금빛 연꽃과 연등, 양쪽의 전통 사찰 처마와 구름 문양">
+    </figure>
+    <div class="hero-copy">
+      <h1>사주·궁합·운세·타로</h1>
+      <p class="lead">이름과 생년월일을 넣으면 <strong>무료 맛보기 3줄</strong>이 열리고, 불교 미술풍 일러스트가 담긴 <strong>풀버전 PDF</strong>를 이메일로 받아보실 수 있습니다.<span class="lead-price">풀버전 PDF · 궁합 44,900원 · 사주·2027 신년운세 각 29,900원 · 오늘의 운세·타로 각 9,900원</span></p>
+    </div>
+  </header>
+
+  <ol class="flow" aria-label="이용 순서">
+    <li><span class="flow-num">1</span><span>정보 입력</span></li>
+    <li><span class="flow-num">2</span><span>무료 맛보기 3줄</span></li>
+    <li><span class="flow-num">3</span><span>목차·가격 확인</span></li>
+    <li><span class="flow-num">4</span><span>주문 확인</span></li>
+  </ol>
+
+  <nav class="tabs" role="tablist" aria-label="상품 선택">
+    <button type="button" class="tab active" id="tab-saju" role="tab" aria-selected="true" aria-controls="panel-saju" data-tab="saju">사주</button>
+    <button type="button" class="tab" id="tab-match" role="tab" aria-selected="false" aria-controls="panel-match" data-tab="match" tabindex="-1">궁합</button>
+    <button type="button" class="tab" id="tab-newyear" role="tab" aria-selected="false" aria-controls="panel-newyear" data-tab="newyear" tabindex="-1">2027 신년운세</button>
+    <button type="button" class="tab" id="tab-daily" role="tab" aria-selected="false" aria-controls="panel-daily" data-tab="daily" tabindex="-1">오늘의 운세</button>
+    <button type="button" class="tab" id="tab-tarot" role="tab" aria-selected="false" aria-controls="panel-tarot" data-tab="tarot" tabindex="-1">타로</button>
+  </nav>
+  <p class="price-strip">풀버전 PDF <strong>궁합 44,900원</strong> · 사주·2027 신년운세 <strong>각 29,900원</strong> · 오늘의 운세·타로 <strong>각 9,900원</strong></p>
+
+  <!-- 사주 -->
+  <section class="panel active" id="panel-saju" role="tabpanel" aria-labelledby="tab-saju">
+    <div class="art-band art-band--lower">
+      <img src="assets/pdf_preview_scroll.png" alt="한지 위에 금빛 연꽃과 연등, 산사와 종이 어우러진 불교 스타일 일러스트" loading="lazy">
+    </div>
+    <div class="panel-body">
+      <div class="panel-head">
+        <h2>사주 풀이</h2>
+        <span class="price-pill">29,900원</span>
+      </div>
+      <p class="panel-desc">이름·생년월일·태어난 시간을 넣으면 오행 분포와 <strong>무료 맛보기 3줄</strong>이 열리고, 이어서 풀버전 PDF 목차와 가격을 확인할 수 있습니다.</p>
+      <div class="grid3">
+        <div>
+          <label for="sajuName">이름</label>
+          <input id="sajuName" data-field="name" type="text" autocomplete="nickname" placeholder="예: 길동">
+        </div>
+        <div>
+          <label for="sajuDate">생년월일 (양력)</label>
+          <input id="sajuDate" data-field="birth" type="date">
+        </div>
+        <div>
+          <label for="sajuTime">태어난 시간</label>
+          <select id="sajuTime" data-field="time"></select>
+        </div>
+      </div>
+      <button type="button" class="btn" id="sajuBtn">무료 맛보기 3줄 보기</button>
+      <div id="sajuResult"><p class="hint">이름·생년월일·태어난 시간을 넣고 버튼을 누르면 무료 맛보기 3줄이 열립니다.</p></div>
+    </div>
+  </section>
+
+  <!-- 궁합 -->
+  <section class="panel" id="panel-match" role="tabpanel" aria-labelledby="tab-match">
+    <div class="art-band art-band--low">
+      <img src="assets/hero_lotus.png" alt="연꽃과 연등이 어우러진 사찰 연못 일러스트" loading="lazy">
+    </div>
+    <div class="panel-body">
+      <div class="panel-head">
+        <h2>궁합 풀이</h2>
+        <span class="price-pill price-pill--premium">44,900원</span>
+      </div>
+      <p class="panel-desc">두 사람의 이름·생년월일·태어난 시간을 넣으면 오행 조화 점수와 <strong>무료 맛보기 3줄</strong>이 열립니다.</p>
+      <div class="person-grid">
+        <div class="person">
+          <h3 class="person-title">나</h3>
+          <div class="field">
+            <label for="matchName1">이름</label>
+            <input id="matchName1" data-field="name" type="text" placeholder="예: 길동">
+          </div>
+          <div class="field">
+            <label for="m1">생년월일 (양력)</label>
+            <input id="m1" data-field="birth" type="date">
+          </div>
+          <div class="field">
+            <label for="matchTime1">태어난 시간</label>
+            <select id="matchTime1" data-field="time"></select>
+          </div>
+        </div>
+        <div class="person">
+          <h3 class="person-title">상대</h3>
+          <div class="field">
+            <label for="matchName2">이름</label>
+            <input id="matchName2" data-field="partnerName" type="text" placeholder="예: 몽룡">
+          </div>
+          <div class="field">
+            <label for="m2">생년월일 (양력)</label>
+            <input id="m2" data-field="partnerBirth" type="date">
+          </div>
+          <div class="field">
+            <label for="matchTime2">태어난 시간</label>
+            <select id="matchTime2" data-field="partnerTime"></select>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn" id="matchBtn">궁합 무료 맛보기 3줄 보기</button>
+      <div id="matchResult"><p class="hint">두 사람의 생년월일을 모두 입력하고 버튼을 누르면 궁합 무료 맛보기 3줄이 열립니다.</p></div>
+    </div>
+  </section>
+
+  <!-- 2027 신년운세 -->
+  <section class="panel" id="panel-newyear" role="tabpanel" aria-labelledby="tab-newyear">
+    <div class="art-band art-band--lower">
+      <img src="assets/pdf_preview_scroll.png" alt="한지 위에 금빛 연꽃과 연등, 산사와 종이 어우러진 불교 스타일 일러스트" loading="lazy">
+    </div>
+    <div class="panel-body">
+      <div class="panel-head">
+        <h2>2027년 신년운세 (정미년)</h2>
+        <span class="price-pill">29,900원</span>
+      </div>
+      <p class="panel-desc">2027년 총운·재물·직업 흐름을 <strong>무료 맛보기 3줄</strong>로 먼저 보고, 월별 풀버전 PDF 목차와 가격을 확인하세요.</p>
+      <div class="grid3">
+        <div>
+          <label for="nyName">이름</label>
+          <input id="nyName" data-field="name" type="text" autocomplete="nickname" placeholder="예: 길동">
+        </div>
+        <div>
+          <label for="nyDate">생년월일 (양력)</label>
+          <input id="nyDate" data-field="birth" type="date">
+        </div>
+        <div>
+          <label for="nyTime">태어난 시간</label>
+          <select id="nyTime" data-field="time"></select>
+        </div>
+      </div>
+      <button type="button" class="btn" id="nyBtn">2027 신년운세 무료 맛보기 3줄 보기</button>
+      <div id="nyResult"><p class="hint">이름·생년월일을 넣고 버튼을 누르면 2027 신년운세 무료 맛보기 3줄이 열립니다.</p></div>
+    </div>
+  </section>
+
+  <!-- 오늘의 운세 -->
+  <section class="panel" id="panel-daily" role="tabpanel" aria-labelledby="tab-daily">
+    <div class="art-band art-band--low">
+      <img src="assets/hero_lotus.png" alt="연꽃과 연등이 어우러진 사찰 연못 일러스트" loading="lazy">
+    </div>
+    <div class="panel-body">
+      <div class="panel-head">
+        <h2>오늘의 운세</h2>
+        <span class="price-pill">9,900원</span>
+      </div>
+      <p class="panel-desc"><span id="todayLabel">오늘</span> 기준 · 태어난 띠를 탭하면 총운·금전·건강·인간관계 <strong>무료 맛보기 3줄</strong>이 펼쳐집니다.</p>
+      <div class="field" style="margin-bottom:10px">
+        <label for="dailyName">이름 (선택)</label>
+        <input id="dailyName" data-field="name" type="text" autocomplete="nickname" placeholder="예: 길동">
+      </div>
+      <div class="zodiac-grid" id="zodiacGrid" role="group" aria-label="12지신 띠 선택"></div>
+      <div id="dailyResult"></div>
+    </div>
+  </section>
+
+  <!-- 타로 -->
+  <section class="panel" id="panel-tarot" role="tabpanel" aria-labelledby="tab-tarot">
+    <div class="art-band art-band--center">
+      <img src="assets/card_back_dharma.png" alt="금박 연꽃 만다라와 구름 문양이 새겨진 전통 불교 스타일 타로 카드 뒷면" loading="lazy">
+    </div>
+    <div class="panel-body">
+      <div class="panel-head">
+        <h2>3카드 일러스트 타로</h2>
+        <span class="price-pill">9,900원</span>
+      </div>
+      <p class="panel-desc">마음속 질문을 떠올린 뒤 카드 3장을 눌러 과거·현재·조언을 뒤집어 보세요. 3장을 모두 열면 <strong>무료 맛보기 3줄</strong>과 풀버전 PDF 안내가 나타납니다.</p>
+      <div class="deck" id="tarotDeck"></div>
+      <button type="button" class="btn btn--outline" id="tarotShuffle">새로 섞어서 다시 뽑기</button>
+      <div id="tarotResult"></div>
+    </div>
+  </section>
+
+  <section class="price-card" aria-label="풀버전 PDF 가격 안내">
+    <h2>풀버전 PDF 가격</h2>
+    <p class="price-sub">다섯 상품 모두 <strong>무료 맛보기 3줄</strong>을 먼저 확인한 뒤 풀버전을 주문할 수 있습니다.</p>
+    <ul class="price-list" id="priceList"></ul>
+  </section>
+
+  <footer class="foot">
+    <p><strong>계좌이체(카카오뱅크 즉시 입금)</strong> 또는 <strong>카카오페이 송금</strong>으로 주문하시면 입금 확인 후 입력하신 이메일로 불교 스타일 일러스트 풀버전 PDF를 제작·발송해 드립니다. 문의: <strong>tlqeorndi12@naver.com</strong></p>
+  </footer>
+</div>
+
+<!-- 주문·결제 확인 모달 -->
+<div class="modal-backdrop" id="orderModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+    <div class="modal-top">
+      <span class="modal-eyebrow">주문·결제 확인</span>
+      <button type="button" class="modal-close" id="modalClose" aria-label="주문 확인 닫기">닫기</button>
+    </div>
+
+    <div id="stepConfirm">
+      <div class="modal-art"><img id="modalArt" src="assets/pdf_preview_scroll.png" alt=""></div>
+      <div class="modal-body">
+        <h2 id="modalTitle">사주 풀버전 일러스트 PDF</h2>
+        <p id="modalDesc" class="modal-sub">선택하신 상품과 가격, 이메일 발송 안내를 확인해 주세요.</p>
+
+        <div class="modal-price"><span>결제 금액</span><strong id="modalPrice">9,900원</strong></div>
+
+        <dl class="order-meta">
+          <div><dt>상품</dt><dd id="modalProduct">사주 풀버전 일러스트 PDF</dd></div>
+          <div><dt>발송 방법</dt><dd>입금·결제 확인 후 이메일로 PDF 발송</dd></div>
+          <div><dt>입금자명</dt><dd><input id="modalDepositor" type="text" placeholder="송금하실 분 성함" aria-label="입금자명"></dd></div>
+          <div><dt>받아볼 이메일</dt><dd><input id="modalEmail" class="js-email" type="email" inputmode="email" autocomplete="email" placeholder="example@naver.com" aria-label="받아볼 이메일"></dd></div>
+        </dl>
+        <p class="err" id="modalErr" role="alert" aria-live="polite"></p>
+
+        <div class="toc toc--modal">
+          <img id="modalTocArt" src="assets/pdf_preview_scroll.png" alt="">
+          <div class="toc-body">
+            <h4>풀버전 PDF 목차</h4>
+            <ol id="modalToc"></ol>
+          </div>
+        </div>
+
+        <div class="ship-note">
+          <strong>결제·이메일 발송 안내</strong>
+          입금자명과 받아볼 이메일을 입력하신 뒤 아래 <strong>유료 결제 진행하기</strong>를 누르시면, <strong>카카오뱅크 즉시 입금 계좌</strong>와 <strong>카카오페이 송금 버튼</strong>이 안내됩니다. 입금 확인 후 맞춤 일러스트 PDF를 이메일로 발송해 드립니다.
+        </div>
+
+        <details class="legal">
+          <summary>이용약관·개인정보처리 안내 (초안)</summary>
+          <h4>이용약관 (초안)</h4>
+          <p>1. 본 상품은 입력하신 정보를 바탕으로 제작되는 개인 맞춤형 디지털 콘텐츠(PDF)입니다.<br>
+          2. 결제 완료 후 리포트 제작이 시작되며, 제작 착수 이후에는 디지털 콘텐츠 특성상 청약철회가 제한될 수 있습니다.<br>
+          3. 무료 맛보기 결과는 간이 계산으로 제공되는 참고용 내용이며, 풀버전 PDF는 정확한 만세력과 상세 해석으로 제작됩니다.</p>
+          <h4>개인정보처리 안내 (초안)</h4>
+          <p>· 수집 항목: 이름, 생년월일, 태어난 시간, 이메일 주소<br>
+          · 이용 목적: 맞춤형 리포트 제작 및 이메일 발송<br>
+          · 보유 기간: 발송 완료 후 30일 이내 파기 (관계 법령에 따라 보존이 필요한 경우 제외)<br>
+          · 제3자 제공: 없음<br>
+          · 이용자는 개인정보 수집·이용에 대한 동의를 거부할 수 있으며, 이 경우 주문이 제한됩니다.</p>
+          <p class="legal-note">※ 위 문구는 정식 판매 전 검토용 초안입니다.</p>
+        </details>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn--outline" id="orderCancel">취소</button>
+          <button type="button" class="btn" id="orderSubmit">유료 결제 진행하기</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="stepDone" hidden>
+      <div class="modal-body done-body">
+        <div class="done-mark" aria-hidden="true">결제</div>
+        <h2>결제 정보를 확인해 주세요</h2>
+        <p class="modal-sub">아래 <strong>카카오뱅크</strong> 또는 <strong>카카오페이</strong>로 송금하신 뒤, <strong>이메일로 주문 내용 바로 보내기</strong>를 눌러 주시면 확인 즉시 풀버전 일러스트 PDF를 발송해 드립니다.</p>
+        <div class="ship-note" style="border-color:rgba(216,178,106,0.55);background:rgba(216,178,106,0.09);text-align:left;margin-bottom:10px">
+          <strong>즉시 입금 계좌 안내 (수수료 0원)</strong>
+          <div style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <span style="font-size:15px;font-weight:700;color:#f4dfad;letter-spacing:0.01em;-webkit-user-select:text;user-select:text">카카오뱅크 3333030125159</span>
+            <button type="button" id="copyBankBtn" class="btn btn--outline" style="padding:5px 10px;font-size:12px;min-height:auto;border-radius:8px">계좌 복사</button>
+          </div>
+          <div style="margin-top:3px;font-size:13px;opacity:0.9">예금주: 윤효상</div>
+        </div>
+        <a href="https://qr.kakaopay.com/Ej83vAkjy" target="_blank" rel="noopener" class="btn" style="display:block;text-align:center;text-decoration:none;background:#FEE500;color:#191919;border-color:#FEE500;font-weight:700;margin:0 0 12px">카카오페이로 바로 송금하기</a>
+        <dl class="order-meta">
+          <div><dt>상품</dt><dd id="doneProduct"></dd></div>
+          <div><dt>입금 금액</dt><dd id="donePrice"></dd></div>
+          <div><dt>입금 계좌</dt><dd style="-webkit-user-select:text;user-select:text">카카오뱅크 3333030125159 (윤효상)</dd></div>
+          <div><dt>입금자명</dt><dd id="doneDepositor"></dd></div>
+          <div><dt>받아볼 이메일</dt><dd id="doneEmail"></dd></div>
+        </dl>
+        <div id="doneOrderBox" style="margin:12px 0;padding:12px;border-radius:12px;border:1px solid rgba(216,178,106,0.45);background:rgba(0,0,0,0.28);font-size:13px;line-height:1.55;white-space:pre-line;text-align:left;-webkit-user-select:text;user-select:text"></div>
+        <a id="doneMailLink" class="btn" href="mailto:tlqeorndi12@naver.com" style="display:block;width:100%;text-align:center;text-decoration:none;margin-bottom:8px">이메일로 주문 내용 바로 보내기</a>
+        <button type="button" class="btn btn--outline" id="doneCopyBtn" style="width:100%;margin-bottom:8px">주문 내역 복사하기</button>
+        <button type="button" class="btn btn--outline" id="doneClose" style="width:100%">닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- 개인 입력값 저장 (이 기기 세션에만 보관) ---------- */
+  const memStore = {};
+  function sget(k) {
+    try { return sessionStorage.getItem(k); } catch (e) { return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null; }
+  }
+  function sset(k, v) {
+    try { sessionStorage.setItem(k, v); } catch (e) { memStore[k] = v; }
+  }
+
+  const FIELD_KEYS = {
+    name: "fexp_name",
+    birth: "fexp_birth",
+    time: "fexp_time",
+    partnerName: "fexp_partner_name",
+    partnerBirth: "fexp_partner_birth",
+    partnerTime: "fexp_partner_time",
+    email: "fexp_email"
+  };
+
+  const state = {
+    name: sget(FIELD_KEYS.name) || "",
+    birth: sget(FIELD_KEYS.birth) || "",
+    time: sget(FIELD_KEYS.time) || "모름",
+    partnerName: sget(FIELD_KEYS.partnerName) || "",
+    partnerBirth: sget(FIELD_KEYS.partnerBirth) || "",
+    partnerTime: sget(FIELD_KEYS.partnerTime) || "모름",
+    email: sget(FIELD_KEYS.email) || ""
+  };
+
+  const TIME_OPTIONS = [
+    ["모름", "시간 모름"],
+    ["자시(23~01)", "자시 (23:00~01:00)"],
+    ["축시(01~03)", "축시 (01:00~03:00)"],
+    ["인시(03~05)", "인시 (03:00~05:00)"],
+    ["묘시(05~07)", "묘시 (05:00~07:00)"],
+    ["진시(07~09)", "진시 (07:00~09:00)"],
+    ["사시(09~11)", "사시 (09:00~11:00)"],
+    ["오시(11~13)", "오시 (11:00~13:00)"],
+    ["미시(13~15)", "미시 (13:00~15:00)"],
+    ["신시(15~17)", "신시 (15:00~17:00)"],
+    ["유시(17~19)", "유시 (17:00~19:00)"],
+    ["술시(19~21)", "술시 (19:00~21:00)"],
+    ["해시(21~23)", "해시 (21:00~23:00)"]
+  ];
+
+  /* ---------- 상품 정보 (가격 고정: 궁합 44,900원 / 사주·신년운세 29,900원 / 오늘의 운세·타로 9,900원) ---------- */
+  const PRODUCT_ORDER = ["saju", "match", "newyear", "daily", "tarot"];
+  const PRODUCTS = {
+    saju: {
+      label: "사주 풀버전 일러스트 PDF",
+      price: 29900,
+      priceText: "29,900원",
+      payUrl: "https://litt.ly/hyosang_excel/sale/Y6rMgKp",
+      art: "assets/pdf_preview_scroll.png",
+      toc: [
+        "나만의 사주 일러스트 표지",
+        "타고난 오행 정밀 풀이",
+        "대운·세운 흐름",
+        "재물·직업·건강 전략",
+        "개운 컬러·습관 가이드"
+      ]
+    },
+    match: {
+      label: "궁합 풀버전 일러스트 PDF",
+      price: 44900,
+      priceText: "44,900원",
+      payUrl: "https://litt.ly/hyosang_excel/sale/8HIrJWK",
+      art: "assets/hero_lotus.png",
+      toc: [
+        "두 사람 기운 일러스트 표지",
+        "성격·감정 케미 분석",
+        "갈등 포인트와 해결법",
+        "연애·결혼·재물 합",
+        "다가오는 12개월 관계 흐름",
+        "두 사람 오행·십성 정밀 비교",
+        "함께하면 좋은 시기 캘린더"
+      ]
+    },
+    newyear: {
+      label: "2027 신년운세 풀버전 일러스트 PDF",
+      price: 29900,
+      priceText: "29,900원",
+      payUrl: "https://litt.ly/hyosang_excel/sale/khtRVBV",
+      art: "assets/pdf_preview_scroll.png",
+      toc: [
+        "정미년 맞춤 일러스트 표지",
+        "1월~12월 월별 운세 그래프",
+        "재물·직업·사업 포인트",
+        "연애·가족·건강 체크",
+        "행운의 달과 주의할 달"
+      ]
+    },
+    daily: {
+      label: "오늘의 운세 풀버전 일러스트 PDF",
+      price: 9900,
+      priceText: "9,900원",
+      payUrl: "https://litt.ly/hyosang_excel/sale/0xac4kq",
+      art: "assets/hero_lotus.png",
+      toc: [
+        "오늘의 띠 일러스트 표지",
+        "총운·금전·건강·인간관계 상세",
+        "시간대별 흐름 (오전·오후·저녁)",
+        "오늘의 행운 컬러·숫자·아이템",
+        "내일로 이어지는 한 줄 조언"
+      ]
+    },
+    tarot: {
+      label: "타로 풀버전 일러스트 PDF",
+      price: 9900,
+      priceText: "9,900원",
+      payUrl: "https://litt.ly/hyosang_excel/sale/13I7TQ9",
+      art: "assets/card_back_dharma.png",
+      toc: [
+        "뽑힌 카드 고화질 일러스트 표지",
+        "카드별 심층 풀이",
+        "과거·현재·조언 종합 리딩",
+        "지금 해볼 실행 체크리스트",
+        "한 달 흐름 조언"
+      ]
+    }
+  };
+
+  /* ---------- 공통 도우미 ---------- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+  function emailOk(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v || "");
+  }
+  function emptyHint(text) {
+    return '<p class="hint">' + esc(text) + '</p>';
+  }
+  function previewHead(title) {
+    return '<div class="result-head"><span class="eyebrow">무료 맛보기 3줄</span><h3>' + esc(title) + '</h3></div>';
+  }
+  function previewLinesHtml(lines) {
+    return '<ol class="preview-lines">' + lines.map(function (line, i) {
+      return '<li><span class="num">' + (i + 1) + '</span><p><strong>' + esc(line[0]) + '</strong> — ' + esc(line[1]) + '</p></li>';
+    }).join("") + '</ol>';
+  }
+  function tocHtml(key) {
+    const p = PRODUCTS[key];
+    return '<div class="toc">' +
+      '<img src="' + p.art + '" alt="' + esc(p.label) + ' 표지 일러스트 미리보기" loading="lazy">' +
+      '<div class="toc-body">' +
+        '<h4>풀버전 PDF 목차</h4>' +
+        '<ol>' + p.toc.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ol>' +
+      '</div>' +
+    '</div>';
+  }
+  function orderCtaHtml(key) {
+    const p = PRODUCTS[key];
+    return '<div class="order-cta">' +
+      '<div class="price-line"><span>' + esc(p.label) + '</span><strong>' + p.priceText + '</strong></div>' +
+      '<label for="email-' + key + '">받아볼 이메일</label>' +
+      '<input class="js-email" id="email-' + key + '" type="email" inputmode="email" autocomplete="email" placeholder="example@naver.com" value="' + esc(state.email) + '">' +
+      '<p class="err" role="alert" aria-live="polite"></p>' +
+      '<button type="button" class="btn js-order" data-product="' + key + '">' + p.priceText + ' · 풀버전 PDF 주문 확인</button>' +
+    '</div>';
+  }
+
+  /* ---------- 사주 계산 (기존 로직 유지) ---------- */
+  const EL_NAMES = ["목(木)", "화(火)", "토(土)", "금(金)", "수(水)"];
+  const EL_COLORS = ["#6FC4A6", "#E58C8A", "#E8B16A", "#D9D4C8", "#83B8E8"];
+  const EL_TRAITS = [
+    "추진력과 새로운 시작의 기운이 강합니다. 아이디어를 빠르게 실행할 때 운이 트입니다.",
+    "표현력과 사람을 끄는 힘이 돋보입니다. 열정이 넘치는 만큼 페이스 조절이 핵심입니다.",
+    "중심을 잡아주는 신뢰감과 꾸준함이 무기입니다. 장기 프로젝트와 재물 관리에 유리합니다.",
+    "판단력과 결단력이 선명합니다. 원칙을 지킬 때 주변의 인정과 기회가 함께 모입니다.",
+    "유연한 사고와 깊은 통찰을 지녔습니다. 흐름을 읽고 움직일 때 큰 성과를 거둡니다."
+  ];
+  const EL_MONEY = [
+    "새 판을 벌리기보다 이미 시작한 수익원을 키우는 쪽이 실속 있습니다.",
+    "단기 유행보다 본인 강점이 분명한 분야에 집중할 때 수익이 쌓입니다.",
+    "현금 흐름 기록과 고정비 관리가 곧 수익률로 이어지는 구조입니다.",
+    "계약·조건을 꼼꼼히 따지는 습관이 큰 손실을 막고 기회를 지킵니다.",
+    "정보력과 타이밍 감각이 좋아 흐름 타는 부업·콘텐츠에 강점이 있습니다."
+  ];
+
+  function hashNums(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return Math.abs(h);
+  }
+
+  function calcElements(str) {
+    const base = hashNums(str || "1990-01-01");
+    const raw = [];
+    for (let i = 0; i < 5; i++) raw.push(12 + ((base >> (i * 4)) % 28));
+    const sum = raw.reduce(function (a, b) { return a + b; }, 0);
+    return raw.map(function (v) { return Math.round((v / sum) * 100); });
+  }
+
+  function renderSaju() {
+    const name = (state.name || "").trim() || "회원";
+    const d = state.birth;
+    const t = state.time || "모름";
+    const box = document.getElementById("sajuResult");
+    if (!d) {
+      box.innerHTML = emptyHint("생년월일을 입력하고 버튼을 누르면 무료 맛보기 3줄이 열립니다.");
+      return;
+    }
+    const pct = calcElements(d + "_" + t);
+    let maxIdx = 0, minIdx = 0;
+    for (let i = 1; i < 5; i++) {
+      if (pct[i] > pct[maxIdx]) maxIdx = i;
+      if (pct[i] < pct[minIdx]) minIdx = i;
+    }
+    const barsHtml = pct.map(function (v, i) {
+      return '<div class="bar-row"><span>' + EL_NAMES[i] + '</span>' +
+        '<div class="track"><div class="fill" style="width:' + v + '%;background:' + EL_COLORS[i] + '"></div></div>' +
+        '<span class="bar-val">' + v + '%</span></div>';
+    }).join("");
+    const lines = [
+      ["기질", EL_TRAITS[maxIdx]],
+      ["보완", EL_NAMES[minIdx] + " 기운을 챙기면 일·관계 균형이 좋아집니다."],
+      ["재물", EL_MONEY[maxIdx]]
+    ];
+    box.innerHTML = '<div class="result">' +
+      previewHead(name + "님 사주 맛보기 · 중심 오행 " + EL_NAMES[maxIdx]) +
+      '<div class="bars" aria-label="오행 비율">' + barsHtml + '</div>' +
+      previewLinesHtml(lines) +
+      tocHtml("saju") +
+      orderCtaHtml("saju") +
+    '</div>';
+  }
+
+  function renderMatch() {
+    const d1 = state.birth;
+    const d2 = state.partnerBirth;
+    const box = document.getElementById("matchResult");
+    if (!d1 || !d2) {
+      box.innerHTML = emptyHint("두 사람의 생년월일을 모두 입력하고 버튼을 누르면 궁합 무료 맛보기 3줄이 열립니다.");
+      return;
+    }
+    const e1 = calcElements(d1);
+    const e2 = calcElements(d2);
+    let diff = 0;
+    for (let i = 0; i < 5; i++) diff += Math.abs(e1[i] - e2[i]);
+    const score = Math.max(64, Math.min(97, Math.round(98 - diff * 0.45)));
+    const comment = score >= 88
+      ? "서로 부족한 기운을 자연스럽게 채워주는 상생 조합입니다."
+      : score >= 78
+      ? "생활 리듬과 목표가 잘 맞아 오래 갈수록 시너지가 커집니다."
+      : "서로 다른 시각이 매력인 조합입니다. 대화 속도를 맞추면 단단해집니다.";
+    const n1 = (state.name || "").trim() || "나";
+    const n2 = (state.partnerName || "").trim() || "상대";
+    const lines = [
+      ["종합", comment],
+      ["강점", "함께 있을 때 아이디어와 실행력이 배가되는 흐름입니다."],
+      ["주의", "중요한 결정은 감정 대신 날짜·숫자를 먼저 맞춰 보세요."]
+    ];
+    box.innerHTML = '<div class="result">' +
+      previewHead(n1 + "님 · " + n2 + "님 궁합 맛보기") +
+      '<div class="score-row"><div class="score-big">' + score + '점</div><p class="score-cap">오행 조화 점수</p></div>' +
+      previewLinesHtml(lines) +
+      tocHtml("match") +
+      orderCtaHtml("match") +
+    '</div>';
+  }
+
+  const NY_MSG = [
+    ["씨앗이 싹트는 도약의 해", "상반기보다 하반기 수익·인맥 운이 크게 올라갑니다.", "새로운 시도 1가지를 3월 안에 고정 루틴으로 만들어 보세요."],
+    ["불꽃처럼 존재감이 커지는 해", "결과물이 밖으로 드러나며 제안·협업 기회가 들어옵니다.", "체력·수면 페이스를 지키면 연말까지 기세가 이어집니다."],
+    ["기반이 단단해지는 결실의 해", "흩어진 일을 하나로 묶을 때 큰 안정과 수익이 따라옵니다.", "큰 계약과 고정비 정리에 유리한 해입니다."],
+    ["정확한 판단이 빛나는 해", "실속 없는 일은 덜어내고 핵심 2가지에만 집중하세요.", "문서·계약·세금 정리를 꼼꼼히 할수록 운이 강해집니다."],
+    ["흐름을 타는 전환의 해", "예상 밖의 좋은 기회와 이동 운이 열립니다.", "정보를 빠르게 실행으로 옮기면 기대 이상 성과가 납니다."]
+  ];
+
+  function renderNewYear() {
+    const name = (state.name || "").trim() || "회원";
+    const d = state.birth;
+    const box = document.getElementById("nyResult");
+    if (!d) {
+      box.innerHTML = emptyHint("생년월일을 입력하고 버튼을 누르면 2027 신년운세 무료 맛보기 3줄이 열립니다.");
+      return;
+    }
+    const pct = calcElements(d + "_2027");
+    let maxIdx = 0;
+    for (let i = 1; i < 5; i++) if (pct[i] > pct[maxIdx]) maxIdx = i;
+    const m = NY_MSG[maxIdx];
+    const lines = [
+      ["총운", m[0] + "로 흐름이 전환됩니다."],
+      ["재물·일", m[1]],
+      ["핵심 조언", m[2]]
+    ];
+    box.innerHTML = '<div class="result">' +
+      previewHead(name + "님 2027 신년운세 · " + m[0]) +
+      previewLinesHtml(lines) +
+      tocHtml("newyear") +
+      orderCtaHtml("newyear") +
+    '</div>';
+  }
+
+  /* ---------- 오늘의 운세 (12지신) ---------- */
+  const ZODIACS = [
+    ["쥐띠", "작은 정리 하나가 큰 흐름을 바꿉니다.", "새 지출은 하루만 미뤄 보세요.", "어깨·목 스트레칭이 효과적입니다.", "짧은 안부 연락이 반가운 소식을 부릅니다.", "네이비 · 3"],
+    ["소띠", "묵묵히 쌓은 노력이 눈에 띄는 날입니다.", "꾸준한 거래·정산에서 좋은 소식.", "따뜻한 수분 섭취를 자주 챙기세요.", "말보다 행동이 진심을 더 잘 전합니다.", "베이지 · 8"],
+    ["호랑이띠", "한 번에 크게 가기보다 2단계로 나누세요.", "계약 조건을 한 번 더 확인하세요.", "충분한 수면이 집중력을 살립니다.", "자신감 있는 태도가 호감을 부릅니다.", "골드 · 1"],
+    ["토끼띠", "주변 배려가 결국 내 기회로 돌아옵니다.", "소소한 부수입·적립을 놓치지 마세요.", "눈의 피로를 쉬어 주는 게 좋습니다.", "대화가 편안하게 이어지는 날입니다.", "민트 · 6"],
+    ["용띠", "결단할 타이밍이 오면 망설이지 마세요.", "우선순위 1번에 자원을 몰아 주세요.", "가벼운 산책이 머리를 맑게 해줍니다.", "솔직한 한마디가 오해를 단번에 풉니다.", "버건디 · 9"],
+    ["뱀띠", "보이지 않던 디테일이 눈에 들어오는 날입니다.", "불필요한 구독·고정비를 점검해 보세요.", "보온에 신경 쓰면 컨디션이 안정됩니다.", "조용한 대화가 깊은 신뢰로 이어집니다.", "그레이 · 4"],
+    ["말띠", "이동·변화가 많아도 리듬이 경쾌합니다.", "발품·정보가 돈이 되는 흐름입니다.", "무리한 일정 사이 10분 휴식을 넣으세요.", "유쾌한 농담이 분위기를 환하게 만듭니다.", "스카이블루 · 7"],
+    ["양띠", "서두르지 않고 다듬으면 완성도가 올라갑니다.", "협업·공유에서 이득이 생깁니다.", "따뜻한 식사로 속을 편하게 하세요.", "상대 이야기를 끝까지 들어주는 게 열쇠.", "크림 · 2"],
+    ["원숭이띠", "기발한 발상이 막힌 일을 술술 풉니다.", "새로운 시도 중 하나는 꼭 실행해 보세요.", "손목·관절을 가볍게 풀어 주세요.", "새로운 인연이나 반가운 제안이 옵니다.", "오렌지 · 5"],
+    ["닭띠", "정확하게 마무리한 일이 평판을 올립니다.", "숫자·영수증 점검으로 새는 돈을 잡으세요.", "규칙적인 식사 시간이 힘을 지켜 줍니다.", "약속 시간을 정확히 지키면 신뢰 상승.", "화이트 · 0"],
+    ["개띠", "믿음직한 태도가 좋은 사람을 끌어당깁니다.", "오래된 계획에 다시 탄력이 붙습니다.", "밤늦은 화면 시청만 조금 줄여 보세요.", "가족·친한 지인에게 먼저 손 내밀어 보세요.", "브라운 · 6"],
+    ["돼지띠", "여유 있게 볼수록 더 좋은 길이 열립니다.", "작은 나눔·호의가 더 큰 운으로 돌아옵니다.", "컨디션 회복에 딱 좋은 저녁입니다.", "편안한 만남 속에서 좋은 기운을 얻습니다.", "로즈 · 8"]
+  ];
+
+  let dailyIdx = 2;
+
+  function syncZodiacActive() {
+    const btns = document.getElementById("zodiacGrid").querySelectorAll(".z-btn");
+    btns.forEach(function (b, i) {
+      const on = i === dailyIdx;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function initZodiac() {
+    const grid = document.getElementById("zodiacGrid");
+    grid.innerHTML = "";
+    ZODIACS.forEach(function (z, idx) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "z-btn";
+      b.textContent = z[0];
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () {
+        dailyIdx = idx;
+        syncZodiacActive();
+        renderDaily();
+      });
+      grid.appendChild(b);
+    });
+    if (state.birth) {
+      const y = parseInt(state.birth.slice(0, 4), 10);
+      if (y > 1900) dailyIdx = (((y - 4) % 12) + 12) % 12;
+    }
+    syncZodiacActive();
+    renderDaily();
+  }
+
+  function renderDaily() {
+    const z = ZODIACS[dailyIdx];
+    const name = (state.name || "").trim();
+    const lines = [
+      ["총운", z[1]],
+      ["금전", z[2]],
+      ["건강·인간관계", z[3] + " " + z[4]]
+    ];
+    document.getElementById("dailyResult").innerHTML = '<div class="result">' +
+      previewHead((name ? name + "님 · " : "") + z[0] + " 오늘의 운세") +
+      previewLinesHtml(lines) +
+      '<p class="luck-chip"><span>행운 키워드</span><strong>' + esc(z[5]) + '</strong></p>' +
+      tocHtml("daily") +
+      orderCtaHtml("daily") +
+    '</div>';
+  }
+
+  function todayLabel() {
+    try {
+      return new Intl.DateTimeFormat("ko-KR", {
+        timeZone: "Asia/Seoul",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        weekday: "long"
+      }).format(new Date());
+    } catch (e) {
+      const d = new Date();
+      return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+    }
+  }
+
+  /* ---------- 타로 3카드 ---------- */
+  const TAROT_DECK = [
+    ["0", "바보", "새로운 출발, 가벼운 용기", "계산보다 첫 발을 떼는 순간 길이 열립니다."],
+    ["I", "마법사", "실행력, 준비된 도구", "이미 손에 있는 자원으로 충분히 판을 바꿀 수 있습니다."],
+    ["III", "여황제", "풍요, 꾸준한 성장", "지금 심어 둔 씨앗이 차곡차곡 결실로 이어집니다."],
+    ["VII", "전차", "돌파, 속도감", "고민을 줄이고 한 방향으로 밀어붙일 타이밍입니다."],
+    ["IX", "은둔자", "집중, 깊은 정리", "남의 속도보다 나만의 리듬에 집중하면 답이 보입니다."],
+    ["X", "운명의 수레바퀴", "전환점, 좋은 타이밍", "흐름이 바뀌는 문턱입니다. 열린 기회를 잡으세요."],
+    ["XVII", "별", "희망, 방향성", "긴 안목으로 바라본 목표가 선명하게 빛나기 시작합니다."],
+    ["XIX", "태양", "성취, 명쾌한 성공", "숨길 것 없이 드러나는 긍정적 결과와 활력이 따라옵니다."],
+    ["XXI", "세계", "완성, 다음 단계", "한 챕터를 멋지게 마무리하고 더 큰 무대로 나아갑니다."]
+  ];
+
+  const TAROT_LABELS = ["과거의 흐름", "현재의 자리", "다가올 조언"];
+  let pickedCards = [];
+  let flippedSet = new Set();
+
+  function dealTarot() {
+    const pool = TAROT_DECK.slice().sort(function () { return Math.random() - 0.5; });
+    pickedCards = pool.slice(0, 3);
+    flippedSet = new Set();
+    const deck = document.getElementById("tarotDeck");
+    deck.innerHTML = "";
+    pickedCards.forEach(function (c, i) {
+      const card = document.createElement("div");
+      card.className = "tcard";
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("aria-pressed", "false");
+      card.setAttribute("aria-label", TAROT_LABELS[i] + " 카드 뒤집기");
+      card.innerHTML =
+        '<div class="tcard-inner">' +
+          '<div class="tface tback">' +
+            '<img class="tback-img" src="assets/card_back_dharma.png" alt="" aria-hidden="true">' +
+            '<span class="tback-lbl">' + TAROT_LABELS[i] + '</span>' +
+          '</div>' +
+          '<div class="tface tfront">' +
+            '<div class="tnum">ARCANA ' + c[0] + '</div>' +
+            '<div class="tname">' + c[1] + '</div>' +
+            '<div class="tpos">' + TAROT_LABELS[i] + '</div>' +
+            '<div class="tkey">' + c[2] + '</div>' +
+          '</div>' +
+        '</div>';
+      function flip() {
+        if (card.classList.contains("flipped")) return;
+        card.classList.add("flipped");
+        card.setAttribute("aria-pressed", "true");
+        card.setAttribute("aria-label", TAROT_LABELS[i] + " 카드 · " + c[1]);
+        flippedSet.add(i);
+        renderTarotResult();
+      }
+      card.addEventListener("click", flip);
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
+      });
+      deck.appendChild(card);
+    });
+    renderTarotResult();
+  }
+
+  function renderTarotResult() {
+    const box = document.getElementById("tarotResult");
+    if (flippedSet.size === 0) {
+      box.innerHTML = emptyHint("카드를 한 장씩 눌러 뒤집어 주세요. 3장을 모두 열면 무료 맛보기 3줄과 풀버전 PDF 안내가 나타납니다.");
+      return;
+    }
+    let linesHtml = "";
+    for (let i = 0; i < 3; i++) {
+      if (flippedSet.has(i)) {
+        const c = pickedCards[i];
+        linesHtml += '<li><span class="num">' + (i + 1) + '</span><p><strong>' +
+          TAROT_LABELS[i] + ' · ' + esc(c[1]) + '</strong> — ' + esc(c[3]) + '</p></li>';
+      } else {
+        linesHtml += '<li class="pending"><span class="num">' + (i + 1) + '</span><p><strong>' +
+          TAROT_LABELS[i] + '</strong> — 아직 뒤집지 않은 카드입니다.</p></li>';
+      }
+    }
+    let html = '<div class="result">' +
+      previewHead("3카드 타로 리딩 (" + flippedSet.size + " / 3)") +
+      '<ol class="preview-lines">' + linesHtml + '</ol>';
+    if (flippedSet.size === 3) {
+      html += tocHtml("tarot") + orderCtaHtml("tarot");
+    } else {
+      html += '<p class="hint">3장을 모두 뒤집으면 풀버전 PDF 목차·가격과 주문 안내가 열립니다.</p>';
+    }
+    html += '</div>';
+    box.innerHTML = html;
+  }
+
+  /* ---------- 탭 전환 ---------- */
+  const tabButtons = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+
+  function selectTab(name) {
+    let exists = false;
+    tabButtons.forEach(function (b) {
+      const on = b.dataset.tab === name;
+      if (on) exists = true;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+    });
+    if (!exists) return;
+    document.querySelectorAll(".panel").forEach(function (p) {
+      p.classList.toggle("active", p.id === "panel-" + name);
+    });
+    sset("fexp_tab", name);
+  }
+
+  tabButtons.forEach(function (tab) {
+    tab.addEventListener("click", function () { selectTab(tab.dataset.tab); });
+    tab.addEventListener("keydown", function (e) {
+      const i = tabButtons.indexOf(tab);
+      let j = -1;
+      if (e.key === "ArrowRight") j = (i + 1) % tabButtons.length;
+      else if (e.key === "ArrowLeft") j = (i - 1 + tabButtons.length) % tabButtons.length;
+      else if (e.key === "Home") j = 0;
+      else if (e.key === "End") j = tabButtons.length - 1;
+      if (j >= 0) {
+        e.preventDefault();
+        tabButtons[j].focus();
+        selectTab(tabButtons[j].dataset.tab);
+      }
+    });
+  });
+
+  /* ---------- 입력값 동기화 ---------- */
+  function fillTimeSelects() {
+    document.querySelectorAll('select[data-field="time"], select[data-field="partnerTime"]').forEach(function (sel) {
+      sel.innerHTML = TIME_OPTIONS.map(function (o) {
+        return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>';
+      }).join("");
+    });
+  }
+
+  function syncFields() {
+    document.querySelectorAll("[data-field]").forEach(function (el) {
+      const f = el.dataset.field;
+      const v = state[f];
+      el.value = (v === undefined || v === null) ? "" : v;
+    });
+  }
+
+  function syncEmailInputs(exceptEl) {
+    document.querySelectorAll(".js-email").forEach(function (el) {
+      if (el !== exceptEl && el.value !== state.email) el.value = state.email;
+    });
+  }
+
+  function onFieldEvent(e) {
+    const t = e.target;
+    if (!t) return;
+    if (t.dataset && t.dataset.field) {
+      const f = t.dataset.field;
+      state[f] = t.value;
+      if (FIELD_KEYS[f]) sset(FIELD_KEYS[f], t.value);
+      document.querySelectorAll('[data-field="' + f + '"]').forEach(function (o) {
+        if (o !== t && o.value !== t.value) o.value = t.value;
+      });
+    } else if (t.classList && t.classList.contains("js-email")) {
+      state.email = t.value;
+      sset(FIELD_KEYS.email, t.value);
+      syncEmailInputs(t);
+    }
+  }
+  document.addEventListener("input", onFieldEvent);
+  document.addEventListener("change", onFieldEvent);
+
+  /* ---------- 가격 안내 카드 ---------- */
+  function initPriceList() {
+    const ul = document.getElementById("priceList");
+    ul.innerHTML = PRODUCT_ORDER.map(function (k) {
+      const p = PRODUCTS[k];
+      return '<li' + (k === "match" ? ' class="is-premium"' : '') + '>' +
+        '<span class="pl-name">' + esc(p.label) + '</span>' +
+        '<span class="pl-price">' + p.priceText + '</span>' +
+      '</li>';
+    }).join("");
+  }
+
+  /* ---------- 주문·결제 확인 모달 ---------- */
+  const modal = document.getElementById("orderModal");
+  const stepConfirm = document.getElementById("stepConfirm");
+  const stepDone = document.getElementById("stepDone");
+  let currentProduct = "saju";
+  let lastFocus = null;
+
+  function openOrder(key, email) {
+    const p = PRODUCTS[key];
+    if (!p) return;
+    currentProduct = key;
+    lastFocus = document.activeElement;
+
+    const art = document.getElementById("modalArt");
+    art.src = p.art;
+    art.alt = p.label + " 표지 일러스트";
+    const tocArt = document.getElementById("modalTocArt");
+    tocArt.src = p.art;
+    tocArt.alt = p.label + " 표지 일러스트";
+
+    document.getElementById("modalTitle").textContent = p.label;
+    document.getElementById("modalProduct").textContent = p.label;
+    document.getElementById("modalPrice").textContent = p.priceText;
+    document.getElementById("modalToc").innerHTML = p.toc.map(function (t) {
+      return "<li>" + esc(t) + "</li>";
+    }).join("");
+    document.getElementById("modalEmail").value = email || state.email || "";
+    const depEl = document.getElementById("modalDepositor");
+    if (depEl) depEl.value = state.name || "";
+    document.getElementById("modalErr").textContent = "";
+    document.querySelectorAll(".copy-msg").forEach(function (el) { el.textContent = ""; });
+
+    stepConfirm.hidden = false;
+    stepDone.hidden = true;
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    modal.querySelector(".modal").scrollTop = 0;
+    document.getElementById("modalClose").focus();
+  }
+
+  function closeOrder() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  }
+
+  const BANK_TEXT = "카카오뱅크 3333030125159 윤효상";
+
+  function submitOrder() {
+    const emInput = document.getElementById("modalEmail");
+    const em = emInput.value.trim();
+    const depInput = document.getElementById("modalDepositor");
+    const dep = depInput ? depInput.value.trim() : (state.name || "");
+    const errBox = document.getElementById("modalErr");
+    if (!dep) {
+      errBox.textContent = "송금하실 입금자명을 입력해 주세요.";
+      if (depInput) depInput.focus();
+      return;
+    }
+    if (!emailOk(em)) {
+      errBox.textContent = "받아볼 이메일 주소를 정확히 입력해 주세요.";
+      emInput.focus();
+      return;
+    }
+    errBox.textContent = "";
+    state.email = em;
+    sset(FIELD_KEYS.email, em);
+    syncEmailInputs(emInput);
+
+    const p = PRODUCTS[currentProduct];
+    document.getElementById("doneProduct").textContent = p.label;
+    document.getElementById("donePrice").textContent = p.priceText;
+    document.getElementById("doneDepositor").textContent = dep;
+    document.getElementById("doneEmail").textContent = em;
+
+    const birthLine = state.birth ? ("\n생년월일: " + state.birth + (state.time ? " / 시간: " + state.time : "")) : "";
+    const partnerLine = (currentProduct === "match" && state.partnerBirth) ? ("\n상대방: " + (state.partnerName || "") + " " + state.partnerBirth + (state.partnerTime ? " / 시간: " + state.partnerTime : "")) : "";
+    const summary =
+      "[주문 확인 요청]\n" +
+      "받는 곳: tlqeorndi12@naver.com\n" +
+      "상품: " + p.label + "\n" +
+      "입금 금액: " + p.priceText + "\n" +
+      "입금 계좌: " + BANK_TEXT + "\n" +
+      "입금자명: " + dep + "\n" +
+      "받아볼 이메일: " + em +
+      birthLine + partnerLine;
+    const box = document.getElementById("doneOrderBox");
+    if (box) box.textContent = summary;
+    const mailLink = document.getElementById("doneMailLink");
+    if (mailLink) {
+      const subj = encodeURIComponent("[사주·타로 PDF 주문] " + modalProduct.textContent + " / " + dep);
+      const body = encodeURIComponent(summary + "\n\n입금 후 이 메일을 그대로 보내 주시면 확인 즉시 PDF를 제작·발송해 드립니다.");
+      mailLink.href = "mailto:tlqeorndi12@naver.com?subject=" + subj + "&body=" + body;
+    }
+    const copyText = function (txt, btn, origLabel) {
+      const ok = function () {
+        btn.textContent = "복사 완료!";
+        setTimeout(function () { btn.textContent = origLabel; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(ok).catch(function () {
+          const ta = document.createElement("textarea");
+          ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        });
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); ok(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    };
+    const doneCopyBtn = document.getElementById("doneCopyBtn");
+    if (doneCopyBtn) {
+      doneCopyBtn.onclick = function () { copyText(summary, doneCopyBtn, "주문 내역 복사하기"); };
+    }
+
+    stepConfirm.hidden = true;
+    stepDone.hidden = false;
+    modal.querySelector(".modal").scrollTop = 0;
+    document.getElementById("doneClose").focus();
+  }
+
+  document.addEventListener("click", function (e) {
+    const btn = e.target && e.target.closest ? e.target.closest(".js-order") : null;
+    if (!btn) return;
+    const key = btn.dataset.product;
+    const box = btn.closest(".order-cta");
+    const inp = box ? box.querySelector(".js-email") : null;
+    const err = box ? box.querySelector(".err") : null;
+    const email = inp ? inp.value.trim() : state.email;
+    if (!emailOk(email)) {
+      if (err) err.textContent = "받아볼 이메일 주소를 정확히 입력해 주세요.";
+      if (inp) inp.focus();
+      return;
+    }
+    if (err) err.textContent = "";
+    state.email = email;
+    sset(FIELD_KEYS.email, email);
+    syncEmailInputs();
+    openOrder(key, email);
+  });
+
+  document.getElementById("modalClose").addEventListener("click", closeOrder);
+  document.getElementById("orderCancel").addEventListener("click", closeOrder);
+  document.getElementById("doneClose").addEventListener("click", closeOrder);
+  document.getElementById("orderSubmit").addEventListener("click", submitOrder);
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeOrder(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !modal.hidden) closeOrder();
+  });
+  document.getElementById("modalEmail").addEventListener("input", function () {
+    document.getElementById("modalErr").textContent = "";
+  });
+  document.getElementById("modalEmail").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); submitOrder(); }
+  });
+
+  /* ---------- 버튼 연결 ---------- */
+  document.getElementById("sajuBtn").addEventListener("click", renderSaju);
+  document.getElementById("matchBtn").addEventListener("click", renderMatch);
+  document.getElementById("nyBtn").addEventListener("click", renderNewYear);
+  document.getElementById("tarotShuffle").addEventListener("click", dealTarot);
+
+  /* ---------- 시작 ---------- */
+  function init() {
+    fillTimeSelects();
+    syncFields();
+    initPriceList();
+    document.getElementById("todayLabel").textContent = todayLabel();
+
+    if (state.birth) {
+      renderSaju();
+      renderNewYear();
+    }
+    if (state.birth && state.partnerBirth) renderMatch();
+
+    const copyBankBtn = document.getElementById("copyBankBtn");
+    if (copyBankBtn) {
+      copyBankBtn.addEventListener("click", function () {
+        const txt = "3333030125159";
+        const ok = function () {
+          copyBankBtn.textContent = "복사됨!";
+          setTimeout(function () { copyBankBtn.textContent = "계좌 복사"; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(ok).catch(function () {
+            const ta = document.createElement("textarea");
+            ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand("copy"); ok(); } catch (e) {}
+            document.body.removeChild(ta);
+          });
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      });
+    }
+
+    initZodiac();
+    dealTarot();
+
+    const savedTab = sget("fexp_tab");
+    if (savedTab && PRODUCTS[savedTab]) selectTab(savedTab);
+  }
+  init();
+})();
+</script>
+</body>
+</html>
